@@ -98,7 +98,7 @@ export default function ConferenceAndTopics() {
                 Product Innovation & Entrepreneurship
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-white/75">
-                Co-hosted on the same dates as Global Entrepreneurship Summit 2027 (5 – 7 Mar 2027) at IIT Kharagpur, the Product Innovation & Entrepreneurship convenes scholars, product leaders, and founders to examine venture creation, product innovation, and entrepreneurial policy. Submission deadline: 20th January 2027.
+                Hosted on 5 – 7 Mar 2027 at IIT Kharagpur, the Product Innovation &amp; Entrepreneurship Conference convenes scholars, product leaders, and founders to examine venture creation, product innovation, and entrepreneurial policy. Submission deadline: 20th January 2027.
               </p>
 
               {/* Fact block & counters */}

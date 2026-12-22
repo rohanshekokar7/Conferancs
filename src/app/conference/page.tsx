@@ -105,7 +105,7 @@ const conferenceFormats = [
     time: "5 Mar 2027 · 09:30 – 10:30 IST",
     room: "Kalidas Auditorium, IIT Kharagpur",
     speakers: "Global Founders & Policy Leaders",
-    note: "Main Summit & Conference Plenary",
+    note: "Main Conference Plenary",
   },
   {
     type: "Workshop",

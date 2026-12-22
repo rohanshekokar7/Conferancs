@@ -112,20 +112,20 @@ export default function SponsorsClient({
             href="/"
             className="inline-flex items-center gap-2 rounded-full border border-[#cbd5e1] bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] transition hover:border-[#2563eb] hover:text-[#2563eb]"
           >
-            ← Back to Summit
+            ← Back to Conference
           </Link>
           <div className="flex items-center gap-2">
             <a
               href="#current-sponsors"
               className="rounded-full bg-[#2563eb] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-[#1d4ed8]"
             >
-              GES 2026
+              2026 Edition
             </a>
             <a
               href="#previous-sponsors"
               className="rounded-full border border-[#cbd5e1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] transition hover:border-[#2563eb] hover:text-[#2563eb]"
             >
-              GES 2025
+              2025 Edition
             </a>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function SponsorsClient({
             </h1>
             <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-[#2563eb]" />
             <p className="mt-4 text-[15px] sm:text-[17px] text-[#475569] max-w-xl mx-auto">
-              Explore the brands, institutions, and innovation partners powering the Global Entrepreneurship Summit.
+              Explore the brands, institutions, and innovation partners powering the Product Innovation &amp; Entrepreneurship Conference.
             </p>
           </motion.div>
 

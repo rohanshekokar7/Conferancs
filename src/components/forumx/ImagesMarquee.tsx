@@ -109,7 +109,7 @@ export default function ImagesMarquee() {
   const videos = [
     {
       title: "Event Highlights",
-      tag: "SUMMIT • KEYNOTES • IIT KHARAGPUR",
+      tag: "CONFERENCE • KEYNOTES • IIT KHARAGPUR",
       src: "/assets/legacy/videos/v11.mp4",
       poster: "/assets/legacy/assets/about5-DxPTuv0v.JPG",
     },

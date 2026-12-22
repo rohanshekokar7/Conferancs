@@ -131,7 +131,7 @@ export default function FeaturedSessions() {
         <div id="events" className="mt-24 lg:mt-32">
           <div className="text-center mb-12 lg:mb-14">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#2563eb] mb-2">
-              Summit Experiences
+              Conference Experiences
             </p>
             <h2 className="font-space-grotesk font-bold text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] text-[#0f172a] leading-[1.05] tracking-tight uppercase">
               Events
