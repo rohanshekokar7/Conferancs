@@ -131,7 +131,7 @@ export default function HeroNextConfo() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span className="text-sm font-bold uppercase tracking-wider">
-                  Deadline: 20 Jan 2027
+                  Abstract: 20 Jan · Full Paper: 20 Feb 2027
                 </span>
               </Link>
               <div className="flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 px-5 py-3.5 text-white backdrop-blur-md">

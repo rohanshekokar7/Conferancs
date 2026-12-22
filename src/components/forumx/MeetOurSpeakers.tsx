@@ -140,7 +140,7 @@ export default function MeetOurSpeakers() {
             {Array.from({ length: 6 }).map((_, i) => (
               <span key={i} className="flex items-center gap-10 shrink-0">
                 <Link href="/submission" className="hover:text-[#2563eb] transition-colors">
-                  SUBMISSION DEADLINE: 20 JAN 2027
+                  ABSTRACT: 20 JAN 2027 · FULL PAPER: 20 FEB 2027
                 </Link>
                 <span className="text-[#2563eb]">✳</span>
                 <Link href="/register/conference" className="hover:text-[#2563eb] transition-colors">

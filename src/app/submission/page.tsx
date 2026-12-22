@@ -10,14 +10,19 @@ export const metadata: Metadata = {
 
 const timeline = [
   { milestone: "Call for papers & case studies opens", date: "15 Nov 2026 (IST)", status: "Open" },
+  { milestone: "Early bird registration deadline", date: "10 Jan 2027, 23:59 IST", status: "Open" },
   {
-    milestone: "Submission deadline (Abstracts, Papers, Case Studies & Pitch Decks)",
+    milestone: "Abstract submission deadline",
     date: "20 Jan 2027, 23:59 IST",
     status: "Open",
   },
-  { milestone: "Early bird registration deadline", date: "10 Jan 2027, 23:59 IST", status: "Open" },
   { milestone: "Notification of acceptance (via Springer)", date: "24 Jan 2027 (IST)", status: "Upcoming" },
   { milestone: "Final registration deadline", date: "27 Jan 2027, 23:59 IST", status: "Upcoming" },
+  {
+    milestone: "Full paper submission deadline (Papers, Case Studies & Pitch Decks)",
+    date: "20 Feb 2027, 23:59 IST",
+    status: "Upcoming",
+  },
   { milestone: "Conference dates", date: "5 – 7 Mar 2027 (IST)", status: "Upcoming" },
 ];
 
@@ -34,7 +39,7 @@ export default function SubmissionPage() {
             Submission Guidelines, Format &amp; Portal
           </h1>
           <p className="mt-3 max-w-3xl text-[#475569]">
-            Review the official submission guidelines, formatting specifications (minimum 4 pages, maximum 10 pages), downloadable template and sample paper, and the Springer submission deadline (<span className="font-bold text-[#0f172a]">20th January 2027, 23:59 IST</span>) for the Product Innovation & Entrepreneurship (5 – 7 Mar 2027 at IIT Kharagpur).
+            Review the official submission guidelines, formatting specifications (minimum 4 pages, maximum 10 pages), downloadable template and sample paper, and the Springer deadlines (<span className="font-bold text-[#0f172a]">Abstract: 20th January 2027</span> · <span className="font-bold text-[#0f172a]">Full Paper: 20th February 2027, 23:59 IST</span>) for the Product Innovation &amp; Entrepreneurship (5 – 7 Mar 2027 at IIT Kharagpur).
           </p>
         </div>
 
@@ -53,8 +58,9 @@ export default function SubmissionPage() {
                 <strong className="text-[#0f172a]">10 pages</strong> (including figures, tables, and references).
               </li>
               <li>
-                All submissions are due by{" "}
-                <strong className="text-[#0f172a]">20th January 2027 (23:59 IST)</strong>.
+                Abstracts are due by{" "}
+                <strong className="text-[#0f172a]">20th January 2027 (23:59 IST)</strong>, and full papers / case studies are due by{" "}
+                <strong className="text-[#0f172a]">20th February 2027 (23:59 IST)</strong>.
               </li>
               <li>
                 At least one author must complete{" "}
@@ -190,7 +196,7 @@ export default function SubmissionPage() {
                 Springer Submission &amp; Peer Review Portal
               </h2>
               <p className="mt-3 text-sm sm:text-base text-white/80 leading-relaxed">
-                Paper submission and peer review for the Product Innovation & Entrepreneurship are hosted and managed directly by <strong className="text-white">Springer</strong>. Prepare your manuscript using the Paper Template and Sample Paper above, then submit on the official Springer portal before <strong className="text-white">20th January 2027, 23:59 IST</strong>.
+                Paper submission and peer review for the Product Innovation &amp; Entrepreneurship are hosted and managed directly by <strong className="text-white">Springer</strong>. Prepare your manuscript using the Paper Template and Sample Paper above, then submit your abstract before <strong className="text-white">20th January 2027</strong> and your full paper before <strong className="text-white">20th February 2027, 23:59 IST</strong>.
               </p>
             </div>
 

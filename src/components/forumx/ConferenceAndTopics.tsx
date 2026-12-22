@@ -92,13 +92,13 @@ export default function ConferenceAndTopics() {
               className="lg:col-span-5"
             >
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#60a5fa] mb-3">
-                5 – 7 Mar 2027 · Deadline: 20 Jan 2027
+                5 – 7 Mar 2027 · Abstract: 20 Jan · Full Paper: 20 Feb 2027
               </p>
               <h2 className="font-space-grotesk font-bold text-[2rem] sm:text-[2.6rem] leading-[1.08] tracking-tight uppercase">
                 Product Innovation & Entrepreneurship
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-white/75">
-                Hosted on 5 – 7 Mar 2027 at IIT Kharagpur, the Product Innovation &amp; Entrepreneurship Conference convenes scholars, product leaders, and founders to examine venture creation, product innovation, and entrepreneurial policy. Submission deadline: 20th January 2027.
+                Hosted on 5 – 7 Mar 2027 at IIT Kharagpur, the Product Innovation &amp; Entrepreneurship Conference convenes scholars, product leaders, and founders to examine venture creation, product innovation, and entrepreneurial policy. Abstract deadline: 20th January 2027 · Full paper deadline: 20th February 2027.
               </p>
 
               {/* Fact block & counters */}
@@ -320,7 +320,7 @@ export default function ConferenceAndTopics() {
                     Submit original research papers, teaching case studies, abstracts, or pitch decks (4–10 pages) across 13 tracks via Springer.
                   </p>
                   <p className="mt-4 text-sm font-semibold text-[#0f172a]">
-                    Submission Deadline: 20 Jan 2027
+                    Abstract: 20 Jan 2027 · Full Paper: 20 Feb 2027
                   </p>
                 </div>
                 <Link
