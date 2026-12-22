@@ -2,24 +2,23 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { CheckCircle2 } from "lucide-react";
+import {
+  accomOptions,
+  computeConferenceTotal,
+  feeTable,
+  type CurrencyCode,
+  type RegistrationCategory,
+} from "@/lib/conference-pricing";
 
-const feeTable = {
-  Presenter: { INR: 2500, USD: 35, earlyINR: 2000, earlyUSD: 28 },
-  Delegate: { INR: 3000, USD: 45, earlyINR: 2400, earlyUSD: 36 },
-  Student: { INR: 1500, USD: 20, earlyINR: 1200, earlyUSD: 16 },
-  "Accompanying person": { INR: 1800, USD: 25, earlyINR: 1500, earlyUSD: 20 },
-} as const;
-
-const accomOptions = [
-  { label: "None", INR: 0, USD: 0 },
-  { label: "1 Night – Single Occupancy", INR: 1500, USD: 20 },
-  { label: "2 Nights – Single Occupancy", INR: 2800, USD: 38 },
-  { label: "3 Nights – Single Occupancy", INR: 4000, USD: 54 },
-  { label: "1 Night – Double Occupancy", INR: 1000, USD: 14 },
-  { label: "2 Nights – Double Occupancy", INR: 1900, USD: 26 },
-  { label: "3 Nights – Double Occupancy", INR: 2700, USD: 36 },
-];
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => {
+      open: () => void;
+    };
+  }
+}
 
 export default function ConferenceRegistrationPage() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -36,43 +35,146 @@ export default function ConferenceRegistrationPage() {
   const [billing, setBilling] = useState("");
 
   // Step 2
-  const [paymentMethod, setPaymentMethod] = useState("Razorpay / UPI");
-  const [currency, setCurrency] = useState<"INR" | "USD">("INR");
+  const [paymentMethod, setPaymentMethod] = useState("Razorpay (UPI / Card / Netbanking)");
+  const [currency, setCurrency] = useState<CurrencyCode>("INR");
   const [participants, setParticipants] = useState(1);
-  const [category, setCategory] = useState<keyof typeof feeTable>("Presenter");
+  const [category, setCategory] = useState<RegistrationCategory>("Presenter");
   const [accomIdx, setAccomIdx] = useState(0);
   const [captchaInput, setCaptchaInput] = useState("");
   const [terms, setTerms] = useState(false);
   const [regId, setRegId] = useState("");
+  const [paymentId, setPaymentId] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const isEarlyBird = true; // Active until 10 Jan 2027
-  const unitFee = isEarlyBird
-    ? currency === "INR"
-      ? feeTable[category].earlyINR
-      : feeTable[category].earlyUSD
-    : currency === "INR"
-      ? feeTable[category].INR
-      : feeTable[category].USD;
-
-  const accomFee =
-    currency === "INR" ? accomOptions[accomIdx].INR : accomOptions[accomIdx].USD;
-  const total = unitFee * participants + accomFee * participants;
+  const { unitFee, accomFee, total } = computeConferenceTotal({
+    category,
+    currency,
+    participants,
+    accomIdx,
+  });
   const symbol = currency === "INR" ? "₹" : "$";
 
   const handleStep1 = (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg("");
     setStep(2);
   };
 
-  const handleComplete = (e: React.FormEvent) => {
+  const handleComplete = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (captchaInput.trim() !== "9") return;
-    setRegId(`CONF-2027-${Math.floor(100000 + Math.random() * 900000)}`);
-    setStep(3);
+    setErrorMsg("");
+
+    if (captchaInput.trim() !== "9") {
+      setErrorMsg("Please answer the verification check correctly (4 + 5 = 9).");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const orderRes = await fetch("/api/register/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          fullName,
+          email,
+          phone,
+          company,
+          city,
+          country,
+          interestedIn,
+          billing,
+          category,
+          participants,
+          currency,
+          accomIdx,
+          paymentMethod,
+        }),
+      });
+
+      const orderData = (await orderRes.json()) as {
+        error?: string;
+        keyId?: string;
+        orderId?: string;
+        regId?: string;
+        amount?: number;
+        currency?: string;
+      };
+
+      if (!orderRes.ok || !orderData.orderId || !orderData.keyId) {
+        setErrorMsg(orderData.error ?? "Unable to initiate payment.");
+        setSubmitting(false);
+        return;
+      }
+
+      if (!window.Razorpay) {
+        setErrorMsg("Payment checkout script is still loading. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+
+      const rzp = new window.Razorpay({
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "Product Innovation & Entrepreneurship 2027",
+        description: `${category} Registration (${orderData.regId})`,
+        order_id: orderData.orderId,
+        prefill: {
+          name: fullName,
+          email,
+          contact: phone,
+        },
+        theme: { color: "#2563eb" },
+        modal: {
+          ondismiss: () => {
+            setSubmitting(false);
+          },
+        },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            const verifyRes = await fetch("/api/register/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
+            });
+            const verifyData = (await verifyRes.json()) as {
+              verified?: boolean;
+              regId?: string;
+              paymentId?: string;
+              error?: string;
+            };
+            if (!verifyRes.ok || !verifyData.verified) {
+              setErrorMsg(verifyData.error ?? "Payment verification failed.");
+              setSubmitting(false);
+              return;
+            }
+            setRegId(verifyData.regId ?? orderData.regId ?? "");
+            setPaymentId(verifyData.paymentId ?? response.razorpay_payment_id);
+            setSubmitting(false);
+            setStep(3);
+          } catch {
+            setErrorMsg("Error verifying payment. Please contact the Secretariat.");
+            setSubmitting(false);
+          }
+        },
+      });
+
+      rzp.open();
+    } catch {
+      setErrorMsg("Network error while starting registration.");
+      setSubmitting(false);
+    }
   };
 
   return (
     <main className="min-h-screen bg-[#f4f4f5] pt-28 pb-24">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <div className="mx-auto max-w-[860px] px-6 lg:px-10">
         <div className="mb-8">
           <Link href="/register" className="text-xs font-bold uppercase tracking-wider text-[#2563eb] hover:underline">
@@ -307,9 +409,7 @@ export default function ConferenceRegistrationPage() {
                     onChange={(e) => setPaymentMethod(e.target.value)}
                     className="w-full rounded-xl border border-[#cbd5e1] px-4 py-2.5 text-sm text-[#0f172a]"
                   >
-                    <option>Razorpay / UPI</option>
-                    <option>Stripe (Card)</option>
-                    <option>PayPal</option>
+                    <option>Razorpay (UPI / Card / Netbanking)</option>
                   </select>
                 </div>
               </div>
@@ -382,11 +482,20 @@ export default function ConferenceRegistrationPage() {
                 </span>
               </label>
 
+              {errorMsg && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  {errorMsg}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full rounded-full bg-[#2563eb] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#1d4ed8]"
+                disabled={submitting}
+                className="w-full rounded-full bg-[#2563eb] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#1d4ed8] disabled:opacity-60"
               >
-                Complete Registration ({symbol}{total}) →
+                {submitting
+                  ? "Opening Payment Checkout..."
+                  : `Pay & Complete Registration (${symbol}${total}) →`}
               </button>
             </form>
           )}
@@ -400,6 +509,11 @@ export default function ConferenceRegistrationPage() {
               <p className="mt-2 text-sm text-[#475569]">
                 Registration ID: <span className="font-bold text-[#0f172a]">{regId}</span>
               </p>
+              {paymentId && (
+                <p className="mt-1 text-xs text-[#64748b]">
+                  Payment ID: {paymentId}
+                </p>
+              )}
               <p className="mt-1 text-sm text-[#475569]">
                 Paid {symbol}{total} via {paymentMethod} · Receipt sent to {email}.
               </p>
